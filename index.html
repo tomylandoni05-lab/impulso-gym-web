@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impulso Gym Liniers — Musculación · Clases Grupales · Talleres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FF6B00;
+    --orange-light: #FF8C00;
+    --orange-glow: rgba(255,107,0,0.25);
+    --dark: #0a0a0a;
+    --dark-2: #111111;
+    --dark-3: #1a1a1a;
+    --dark-4: #222222;
+    --white: #ffffff;
+    --gray: #888888;
+    --gray-light: #cccccc;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.75rem 2rem;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--gray-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--orange-light) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  /* Animated background grid */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(255,107,0,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(255,107,0,0.12) 0%, transparent 60%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,0,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  /* IG Profile Card */
+  .ig-card {
+    background: var(--dark-2);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,107,0,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .ig-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,107,0,0.3), transparent 50%);
+    z-index: -1;
+  }
+
+  /* Instagram logo in card */
+  .ig-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .ig-icon {
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ig-icon svg { width: 14px; height: 14px; fill: white; }
+  .ig-card-header span {
+    font-size: 0.8rem;
+    color: var(--gray);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Profile row */
+  .profile-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* Animated ring around profile pic */
+  .profile-pic-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .profile-ring {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
+    background-size: 400% 400%;
+    animation: ringRotate 3s linear infinite;
+  }
+  @keyframes ringRotate {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--dark-2);
+    display: block;
+  }
+  .profile-pic-placeholder {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    border: 3px solid var(--dark-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+
+  .profile-info { flex: 1; }
+  .profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.2rem;
+  }
+  .profile-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  /* Blue verified badge */
+  .verified-badge {
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, #0095f6, #1877f2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,149,246,0.4);
+  }
+  .verified-badge svg { width: 10px; height: 10px; fill: white; }
+
+  .profile-handle {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-bottom: 0.3rem;
+  }
+  .profile-handle a { color: #0095f6; text-decoration: none; }
+  .profile-handle a:hover { text-decoration: underline; }
+
+  .profile-category {
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-bottom: 0.2rem;
+  }
+  .profile-location {
+    font-size: 0.72rem;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .stat { text-align: center; flex: 1; }
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Bio */
+  .profile-bio {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--gray-light);
+    margin-bottom: 1rem;
+    white-space: pre-line;
+  }
+
+  /* IG Action buttons */
+  .ig-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .ig-btn {
+    flex: 1;
+    padding: 0.45rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .ig-btn-primary {
+    background: var(--orange);
+    color: white;
+  }
+  .ig-btn-primary:hover { background: var(--orange-light); }
+  .ig-btn-secondary {
+    background: var(--dark-4);
+    color: var(--white);
+    border: 1px solid var(--card-border);
+  }
+  .ig-btn-secondary:hover { background: #333; }
+  .ig-btn-icon {
+    background: var(--dark-4);
+    color: var(--white);
+    border: 1px solid var(--card-border);
+    padding: 0.45rem 0.7rem;
+    flex: 0;
+  }
+  .ig-btn-icon:hover { background: #333; }
+
+  /* Mini photo grid */
+  .ig-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ig-grid-item {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .ig-grid-item:hover .ig-grid-overlay { opacity: 1; }
+  .ig-grid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .ig-grid-item:hover .ig-grid-img { transform: scale(1.05); }
+  .ig-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,107,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  /* Gym-themed gradient placeholders for posts */
+  .grid-ph-1 { background: linear-gradient(135deg, #1a0d00, #3d1f00); }
+  .grid-ph-2 { background: linear-gradient(135deg, #0d0d0d, #2a2a2a); }
+  .grid-ph-3 { background: linear-gradient(135deg, #1a0800, #4a2000); }
+  .grid-ph-4 { background: linear-gradient(135deg, #111, #1f1f1f); }
+  .grid-ph-5 { background: linear-gradient(135deg, #200a00, #4a1500); }
+  .grid-ph-6 { background: linear-gradient(135deg, #0d0d0d, #333); }
+
+  .grid-ph-icon {
+    font-size: 1.2rem;
+    color: rgba(255,107,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Hero text side */
+  .hero-text { }
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,107,0,0.12);
+    border: 1px solid rgba(255,107,0,0.25);
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .accent { color: var(--orange); }
+  .hero-title .outline {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--gray-light);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 420px;
+  }
+
+  .hero-community {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .community-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+  .community-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+    line-height: 1.4;
+  }
+  .community-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--card-border);
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,107,0,0.4);
+  }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    transform: translateY(-2px);
+  }
+
+  /* Wellhub badge */
+  .wellhub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-top: 1.5rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .wellhub-badge:hover { border-color: var(--orange); color: var(--orange-light); }
+  .wellhub-dot {
+    width: 8px;
+    height: 8px;
+    background: #00d4aa;
+    border-radius: 50%;
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-section {
+    background: var(--orange);
+    padding: 0.7rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: rgba(0,0,0,0.7);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .marquee-dot { color: rgba(0,0,0,0.4); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--orange);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--orange);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+  .section-title .accent { color: var(--orange); }
+  .section-desc {
+    color: var(--gray);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--dark-2); position: relative; overflow: hidden; }
+  #about::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(ellipse at right, rgba(255,107,0,0.05), transparent 70%);
+    pointer-events: none;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-main-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+  }
+  .about-img-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #1a0d00 0%, #2a1500 50%, #1a0800 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,107,0,0.15);
+  }
+  .about-img-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,107,0,0.2), transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(255,107,0,0.1), transparent 50%);
+  }
+  .about-img-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: rgba(255,107,0,0.15);
+    letter-spacing: 5px;
+    text-align: center;
+    line-height: 1;
+    z-index: 1;
+  }
+
+  .about-float-card {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--dark-3);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    min-width: 160px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .float-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .float-card-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .about-text { }
+  .about-bio {
+    color: var(--gray-light);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .expertise-item {
+    background: var(--dark-3);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s;
+  }
+  .expertise-item:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+  }
+  .expertise-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,107,0,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .expertise-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .about-location {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    background: var(--dark-3);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .about-location:hover { border-color: var(--orange); color: var(--white); }
+  .location-pin {
+    width: 32px;
+    height: 32px;
+    background: rgba(255,107,0,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--dark); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--dark-2);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,107,0,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,107,0,0.1);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card.featured {
+    background: linear-gradient(135deg, rgba(255,107,0,0.12), rgba(255,107,0,0.05));
+    border-color: rgba(255,107,0,0.3);
+  }
+  .service-card.featured::after {
+    content: 'POPULAR';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--orange);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+  }
+
+  .service-icon-wrap {
+    width: 56px;
+    height: 56px;
+    background: rgba(255,107,0,0.12);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(255,107,0,0.2);
+  }
+
+  .service-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .service-features li {
+    font-size: 0.8rem;
+    color: var(--gray-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .service-features li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── GALLERY ── */
+  #gallery {
+    background: var(--dark-2);
+    padding: 6rem 0;
+  }
+  #gallery .container { padding: 0 2rem; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .gallery-item:nth-child(4) {
+    grid-column: span 2;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+    min-height: 200px;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay-icon {
+    color: var(--orange);
+    font-size: 1.2rem;
+  }
+
+  /* Gallery placeholders */
+  .gal-ph {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .gal-ph-1 {
+    background: linear-gradient(135deg, #1a0800, #3d1500);
+    min-height: 416px;
+  }
+  .gal-ph-2 { background: linear-gradient(135deg, #111, #2a2a2a); }
+  .gal-ph-3 { background: linear-gradient(135deg, #0d0800, #281500); }
+  .gal-ph-4 { background: linear-gradient(135deg, #1a1a1a, #111); }
+  .gal-ph-5 { background: linear-gradient(135deg, #200a00, #3d1200); }
+  .gal-ph-6 { background: linear-gradient(135deg, #111, #1f1f1f); }
+
+  .gal-ph-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(255,107,0,0.15);
+    letter-spacing: 4px;
+    text-align: center;
+    z-index: 1;
+  }
+  .gal-ph-subtext {
+    position: absolute;
+    bottom: 1rem;
+    font-size: 0.65rem;
+    color: rgba(255,107,0,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
+  /* ── METRICS ── */
+  #metrics {
+    background: var(--orange);
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #metrics::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .metric-item {
+    text-align: center;
+  }
+  .metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1;
+    color: var(--dark);
+    display: block;
+  }
+  .metric-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.6);
+    display: block;
+    margin-top: 0.3rem;
+  }
+  .metric-divider {
+    width: 1px;
+    background: rgba(0,0,0,0.2);
+    align-self: stretch;
+    display: block;
+  }
+
+  /* ── WELLHUB ── */
+  #wellhub {
+    background: var(--dark-3);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .wellhub-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .wellhub-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 14px;
+    padding: 1rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .wellhub-mark {
+    width: 10px;
+    height: 10px;
+    background: #00d4aa;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(0,212,170,0.6);
+  }
+  .wellhub-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .wellhub-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+  }
+  .wellhub-desc {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--dark-2); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info {}
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem;
+    background: var(--dark-3);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .contact-item:hover { border-color: var(--orange); transform: translateX(4px); }
+  .contact-item-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,107,0,0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-item-text { }
+  .contact-item-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.2rem;
+  }
+  .contact-item-value {
+    font-size: 0.9rem;
+    color: var(--gray-light);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .social-link {
+    width: 44px;
+    height: 44px;
+    background: var(--dark-3);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .social-link:hover {
+    border-color: var(--orange);
+    background: rgba(255,107,0,0.1);
+    transform: translateY(-3px);
+  }
+
+  /* Contact form */
+  .contact-form {
+    background: var(--dark-3);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .form-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 0.4rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--dark-4);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,107,0,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover {
+    background: var(--orange-light);
+    box-shadow: 0 6px 20px rgba(255,107,0,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--card-border);
+    padding: 3rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+  .footer-ig {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: var(--gray-light);
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .footer-ig:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stagger.visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+  .stagger.visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+  .stagger.visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+  .stagger.visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+  .stagger.visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+  .stagger.visible > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
+
+  /* ── PARALLAX ── */
+  .parallax-hero { will-change: transform; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+    .ig-card { max-width: 420px; margin: 0 auto; }
+    .hero-text { text-align: center; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-community { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { max-width: 400px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .expertise-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo"><span>IMPULSO</span> GYM</a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#contact">Contacto</a></li>
+    <li><a href="#contact" class="nav-cta">Únete</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content parallax-hero">
+
+    <!-- Instagram Profile Card -->
+    <div class="ig-card reveal-left">
+      <div class="ig-card-header">
+        <div class="ig-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <span>Instagram</span>
+      </div>
+
+      <div class="profile-row">
+        <div class="profile-pic-wrap">
+          <div class="profile-ring">
+            <img src="data:image/jpeg;base64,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" alt="Impulso Gym Liniers" class="profile-pic">
+          </div>
+        </div>
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <span class="profile-name"><span style="color:var(--orange)">IMPULSO</span> GYM LINIERS</span>
+            <div class="verified-badge">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" stroke-width="2" fill="none"/></svg>
+            </div>
+          </div>
+          <div class="profile-handle">
+            <a href="https://www.instagram.com/impulsogymliniers/" target="_blank">@impulsogymliniers</a>
+          </div>
+          <div class="profile-category">Gimnasio · Musculación · Clases Grupales</div>
+          <div class="profile-location">📍 Carlos Encina 675, Liniers, CABA</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-num">23</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">+4770</span>
+          <span class="stat-label">Seguidores</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">14</span>
+          <span class="stat-label">Siguiendo</span>
+        </div>
+      </div>
+
+      <div class="profile-bio">Musculación/ Clases grupales / Talleres
+📍Carlos Encina 675  Liniers, CABA</div>
+
+      <div class="ig-actions">
+        <a href="#contact" class="ig-btn ig-btn-primary">Contactar</a>
+        <a href="#services" class="ig-btn ig-btn-secondary">Servicios</a>
+        <a href="https://www.instagram.com/impulsogymliniers/" target="_blank" class="ig-btn ig-btn-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Hero text -->
+    <div class="hero-text">
+      <div class="hero-label reveal">Liniers · CABA</div>
+      <h1 class="hero-title reveal">
+        TU MEJOR<br>
+        <span class="accent">VERSIÓN</span><br>
+        <span class="outline">EMPIEZA</span><br>
+        AQUÍ
+      </h1>
+      <p class="hero-desc reveal">
+        Musculación de alto rendimiento, clases grupales con energía y talleres especializados. En Impulso Gym Liniers entrenás en serio.
+      </p>
+      <div class="hero-community reveal">
+        <div>
+          <div class="community-num">4.770</div>
+          <div class="community-label">seguidores<br>en Instagram</div>
+        </div>
+        <div class="community-divider"></div>
+        <div>
+          <div class="community-num">3+</div>
+          <div class="community-label">disciplinas<br>disponibles</div>
+        </div>
+      </div>
+      <div class="hero-btns reveal">
+        <a href="#contact" class="btn-primary">Empezá hoy →</a>
+        <a href="#services" class="btn-outline">Ver servicios</a>
+      </div>
+      <a href="https://wellhub.com" target="_blank" class="wellhub-badge reveal">
+        <div class="wellhub-dot"></div>
+        Aceptamos Wellhub
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">MUSCULACIÓN <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">CLASES GRUPALES <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">TALLERES <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">LINIERS CABA <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item"><span style="color:rgba(0,0,0,0.85)">IMPULSO</span> GYM <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">WELLHUB <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">ENTRENAMIENTO REAL <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">MUSCULACIÓN <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">CLASES GRUPALES <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">TALLERES <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">LINIERS CABA <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item"><span style="color:rgba(0,0,0,0.85)">IMPULSO</span> GYM <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">WELLHUB <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">ENTRENAMIENTO REAL <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-img-placeholder">
+          <div class="about-img-text"><span style="color:rgba(255,107,0,0.25)">IMPULSO</span><br>GYM</div>
+        </div>
+        <div class="about-float-card">
+          <div class="float-card-num">2+</div>
+          <div class="float-card-label">Años formando<br>campeones</div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-label">Sobre Nosotros</div>
+        <h2 class="section-title">EL GYM DE <span class="accent">LINIERS</span></h2>
+        <p class="about-bio">
+          En Impulso Gym Liniers creemos que el entrenamiento es una herramienta de transformación. Estamos ubicados en el corazón de Liniers, a pasos de tu casa, para que no tengas excusas.
+        </p>
+        <p class="about-bio">
+          Contamos con equipamiento de musculación completo, profesores certificados para clases grupales y talleres especializados para todos los niveles — desde principiantes hasta atletas avanzados.
+        </p>
+        <div class="expertise-grid stagger">
+          <div class="expertise-item">
+            <div class="expertise-icon">🏋️</div>
+            <div class="expertise-name">Musculación</div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-icon">🤸</div>
+            <div class="expertise-name">Clases Grupales</div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-icon">📚</div>
+            <div class="expertise-name">Talleres</div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-icon">💚</div>
+            <div class="expertise-name">Wellhub</div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Carlos+Encina+675+Liniers+CABA" target="_blank" class="about-location">
+          <div class="location-pin">📍</div>
+          <div>
+            <div style="font-weight:600; font-size:0.85rem; margin-bottom:0.1rem;">Carlos Encina 675</div>
+            <div style="font-size:0.75rem; color: var(--gray);">Liniers, Ciudad Autónoma de Buenos Aires</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:3rem;">
+      <div class="section-label" style="justify-content:center;">Lo que ofrecemos</div>
+      <h2 class="section-title">NUESTROS <span class="accent">SERVICIOS</span></h2>
+      <p class="section-desc" style="margin:0 auto;">Tres pilares de entrenamiento diseñados para llevarte al siguiente nivel, sin importar desde dónde empezás.</p>
+    </div>
+    <div class="services-grid stagger">
+
+      <div class="service-card featured">
+        <div class="service-icon-wrap">🏋️</div>
+        <div class="service-title">Musculación</div>
+        <div class="service-desc">Entrenamiento de fuerza con equipamiento completo y asesoramiento profesional. Sala de pesas con máquinas y peso libre para todos los niveles.</div>
+        <ul class="service-features">
+          <li>Equipamiento de alta calidad</li>
+          <li>Zona de peso libre</li>
+          <li>Máquinas de musculación</li>
+          <li>Instructores disponibles</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-wrap">🤸</div>
+        <div class="service-title">Clases Grupales</div>
+        <div class="service-desc">Entrenamientos en grupo con energía y motivación colectiva. Distintos horarios para que adaptes el gym a tu rutina, no al revés.</div>
+        <ul class="service-features">
+          <li>Múltiples horarios disponibles</li>
+          <li>Grupos reducidos</li>
+          <li>Profesores certificados</li>
+          <li>Ambiente motivador</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-wrap">📚</div>
+        <div class="service-title">Talleres</div>
+        <div class="service-desc">Workshops y talleres especializados para profundizar técnica, nutrición, movilidad y más. Aprendé de los mejores y llevá tu entrenamiento a otro nivel.</div>
+        <ul class="service-features">
+          <li>Técnica de movimiento</li>
+          <li>Talleres de nutrición</li>
+          <li>Movilidad y flexibilidad</li>
+          <li>Grupos pequeños</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="reveal" style="text-align:center; margin-top:2.5rem;">
+      <a href="#contact" class="btn-primary">Consultar sobre clases →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:0;">
+      <div class="section-label" style="justify-content:center;">Galería</div>
+      <h2 class="section-title">EL <span class="accent">GIMNASIO</span></h2>
+      <p class="section-desc" style="margin:0 auto 0;">Mirá nuestras instalaciones y seguinos en Instagram para ver las últimas novedades.</p>
+    </div>
+    <div class="gallery-grid stagger" id="gallery-grid">
+      <div class="gallery-item"><div class="gal-ph gal-ph-1"><div class="gal-ph-text">SALA</div><div class="gal-ph-subtext">Zona de musculación</div></div><div class="gallery-overlay"><div class="gallery-overlay-icon">📸</div></div></div>
+      <div class="gallery-item"><div class="gal-ph gal-ph-2"><div class="gal-ph-text">CLASES</div><div class="gal-ph-subtext">Clases grupales</div></div><div class="gallery-overlay"><div class="gallery-overlay-icon">📸</div></div></div>
+      <div class="gallery-item"><div class="gal-ph gal-ph-3"><div class="gal-ph-text">PESAS</div><div class="gal-ph-subtext">Peso libre</div></div><div class="gallery-overlay"><div class="gallery-overlay-icon">📸</div></div></div>
+      <div class="gallery-item"><div class="gal-ph gal-ph-4"><div class="gal-ph-text">TALLERES</div><div class="gal-ph-subtext">Workshops</div></div><div class="gallery-overlay"><div class="gallery-overlay-icon">📸</div></div></div>
+      <div class="gallery-item"><div class="gal-ph gal-ph-5"><div class="gal-ph-text">CARDIO</div><div class="gal-ph-subtext">Zona cardio</div></div><div class="gallery-overlay"><div class="gallery-overlay-icon">📸</div></div></div>
+      <div class="gallery-item"><div class="gal-ph gal-ph-6"><div class="gal-ph-text">IMPULSO</div><div class="gal-ph-subtext">Entrenamiento real</div></div><div class="gallery-overlay"><div class="gallery-overlay-icon">📸</div></div></div>
+    </div>
+    <div class="gallery-cta reveal">
+      <a href="https://www.instagram.com/impulsogymliniers/" target="_blank" class="btn-primary">
+        Ver más en Instagram →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── WELLHUB ── -->
+<section id="wellhub">
+  <div class="wellhub-content reveal">
+    <div class="wellhub-logo-wrap">
+      <div class="wellhub-mark"></div>
+      <span class="wellhub-name">WELLHUB</span>
+    </div>
+    <h2 class="wellhub-title">AHORA ACEPTAMOS <span style="color:var(--orange)">WELLHUB</span></h2>
+    <p class="wellhub-desc">Si tenés Wellhub a través de tu empresa, podés entrenar en Impulso Gym Liniers sin costo adicional. Activá tu membresía y empezá hoy mismo.</p>
+    <div style="margin-top:1.5rem;">
+      <a href="https://www.instagram.com/impulsogymliniers/" target="_blank" class="btn-primary">Consultar disponibilidad →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <div class="section-label">Contacto</div>
+      <h2 class="section-title">EMPEZÁ A <span class="accent">ENTRENAR</span></h2>
+      <p class="section-desc">¿Tenés dudas sobre las clases, horarios o membresías? Mandanos un mensaje y te respondemos enseguida.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="contact-items">
+          <a href="https://maps.google.com/?q=Carlos+Encina+675+Liniers+CABA" target="_blank" class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Dirección</div>
+              <div class="contact-item-value">Carlos Encina 675, Liniers, CABA</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/impulsogymliniers/" target="_blank" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Instagram</div>
+              <div class="contact-item-value">@impulsogymliniers</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Horarios</div>
+              <div class="contact-item-value">Consultanos en Instagram (ver destacadas HORARIOS)</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/impulsogymliniers/" target="_blank" class="social-link" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal-right">
+        <div class="form-title">Mandanos un mensaje</div>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" placeholder="11-XXXX-XXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Me interesa</label>
+            <select>
+              <option value="">Elegí una opción</option>
+              <option>Musculación</option>
+              <option>Clases Grupales</option>
+              <option>Talleres</option>
+              <option>Membresía Wellhub</option>
+              <option>Información general</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea placeholder="¿En qué te podemos ayudar?"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <a href="#hero" class="footer-logo"><span>IMPULSO</span> GYM</a>
+    <div class="footer-copy">© 2026 Impulso Gym Liniers · Carlos Encina 675, CABA</div>
+    <a href="https://www.instagram.com/impulsogymliniers/" target="_blank" class="footer-ig">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @impulsogymliniers
+    </a>
+  </div>
+</footer>
+
+<script>
+// ── NAVBAR scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── INTERSECTION OBSERVER for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Start counter if it's in metrics section
+      entry.target.querySelectorAll('[data-count]').forEach(el => animateCounter(el));
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => {
+  observer.observe(el);
+});
+
+// ── COUNTER ANIMATION
+function animateCounter(el) {
+  if (el.dataset.animated) return;
+  el.dataset.animated = 'true';
+  const target = parseInt(el.dataset.count);
+  const duration = 1800;
+  const start = performance.now();
+  const step = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString('es-AR');
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Trigger counters when metrics section is visible
+const metricsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-count]').forEach(el => animateCounter(el));
+    }
+  });
+}, { threshold: 0.3 });
+const metricsSection = document.getElementById('metrics');
+if (metricsSection) metricsObserver.observe(metricsSection);
+
+// ── PARALLAX on hero background
+const heroBg = document.querySelector('.hero-bg');
+window.addEventListener('scroll', () => {
+  if (heroBg) {
+    heroBg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  }
+});
+
+// ── FORM SUBMIT
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = '✓ Mensaje enviado';
+  btn.style.background = '#22c55e';
+  setTimeout(() => {
+    btn.textContent = 'Enviar mensaje';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// ── Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+</script>
+</body>
+</html>
